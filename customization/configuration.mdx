@@ -1,0 +1,358 @@
+---
+title: 'Configuration'
+description: 'Configure Tailwind CSS, Google Analytics, and CDN dependencies'
+icon: 'gear'
+---
+
+## Overview
+
+Ficha Dubai uses a CDN-based setup for rapid development without build tools. Configuration is managed directly in the `index.html` file through script tags and CDN imports.
+
+## Tailwind CSS Configuration
+
+Tailwind CSS is loaded via CDN with plugins enabled:
+
+```html
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+```
+
+### Configuration Object
+
+The configuration is defined immediately after loading Tailwind:
+
+```javascript
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#2563eb",
+        "accent-teal": "#00f5d4",
+        "accent-gold": "#fbbf24",
+        "background-light": "#f8fafc",
+        "background-dark": "#0f172a",
+        "navy-deep": "#0a1128",
+      },
+      fontFamily: {
+        display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+        body: ["Inter", "sans-serif"],
+      },
+      borderRadius: {
+        DEFAULT: "0.75rem",
+        'xl': "1rem",
+        '2xl': "1.5rem",
+      },
+    },
+  },
+};
+```
+
+### Dark Mode
+
+<Card title="Dark Mode Strategy" icon="moon">
+  Dark mode uses the `class` strategy, meaning it's toggled by adding/removing the `dark` class on the `<html>` element rather than using system preferences.
+</Card>
+
+```javascript
+darkMode: "class"
+```
+
+### Enabled Plugins
+
+The following Tailwind plugins are enabled via CDN:
+
+- **forms**: Styled form elements
+- **typography**: Better prose styling
+- **container-queries**: Container-based responsive design
+
+## Google Analytics Setup
+
+Google Analytics is configured using gtag.js:
+
+```html
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B30BBB8XHP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-B30BBB8XHP');
+</script>
+```
+
+### Customizing Analytics
+
+To use your own Google Analytics property:
+
+1. Replace the Measurement ID in both locations:
+
+```html
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR-ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YOUR-ID'); // Replace here too
+</script>
+```
+
+2. Find your Measurement ID in Google Analytics under:
+   - Admin → Data Streams → Select your stream → Measurement ID
+
+<Note>
+  The Measurement ID format is always `G-XXXXXXXXXX` for Google Analytics 4 properties.
+</Note>
+
+## CDN Dependencies
+
+### Tailwind CSS
+
+```html
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+```
+
+**Version**: Latest (automatically updated)
+
+<Warning>
+  Using the CDN version of Tailwind is great for prototyping but not recommended for production. Consider switching to a build process for better performance.
+</Warning>
+
+### Google Fonts
+
+Two font families are loaded:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Material+Icons+Outlined&display=swap" rel="stylesheet"/>
+```
+
+**Loaded Fonts:**
+- **Inter**: Weights 300, 400, 500, 600, 700
+- **Plus Jakarta Sans**: Weights 600, 700, 800
+- **Material Icons Outlined**: For UI icons
+
+### Material Symbols
+
+Additional icon set for more icon options:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+```
+
+## Modifying Configuration
+
+### Add Custom Colors
+
+Extend the color palette by adding to the `colors` object:
+
+```javascript
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#2563eb",
+        secondary: "#10b981",    // Add new color
+        danger: "#ef4444",       // Add another
+        // ... existing colors
+      },
+    },
+  },
+};
+```
+
+Use the new colors in your HTML:
+
+```html
+<div class="bg-secondary text-white">Success message</div>
+<button class="bg-danger hover:bg-red-700">Delete</button>
+```
+
+### Add Custom Spacing
+
+Extend spacing scale:
+
+```javascript
+tailwind.config = {
+  theme: {
+    extend: {
+      spacing: {
+        '128': '32rem',
+        '144': '36rem',
+      },
+    },
+  },
+};
+```
+
+### Add Custom Breakpoints
+
+Define custom responsive breakpoints:
+
+```javascript
+tailwind.config = {
+  theme: {
+    extend: {
+      screens: {
+        'xs': '475px',
+        '3xl': '1920px',
+      },
+    },
+  },
+};
+```
+
+## Language Configuration
+
+The HTML language is set to Spanish:
+
+```html
+<html class="light" lang="es">
+```
+
+To change the language:
+
+1. Update the `lang` attribute:
+
+```html
+<html class="light" lang="en">
+```
+
+2. Update currency formatting in `app.js`:
+
+```javascript
+const formatCurrency = (value) => {
+  if (!value && value !== 0) return "--";
+  return new Intl.NumberFormat("en-US", { // Change locale
+    style: "currency",
+    currency: "USD", // Change currency
+    maximumFractionDigits: 0,
+  }).format(value);
+};
+```
+
+## Meta Tags
+
+Basic meta tags are configured in the `<head>`:
+
+```html
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ficha Inmobiliaria</title>
+```
+
+### Adding SEO Meta Tags
+
+Enhance SEO by adding more meta tags:
+
+```html
+<meta name="description" content="Property listing in Dubai neighborhood, Bello">
+<meta name="keywords" content="real estate, property, apartment, Dubai">
+<meta property="og:title" content="Apartment for Sale in Dubai">
+<meta property="og:description" content="Beautiful 3-bedroom apartment">
+<meta property="og:image" content="https://yoursite.com/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+```
+
+## Custom Tailwind Classes
+
+You can add custom CSS using the `type="text/tailwindcss"` style tag:
+
+```html
+<style type="text/tailwindcss">
+  body { 
+    font-family: 'Inter', sans-serif; 
+  }
+  
+  .my-custom-class {
+    @apply bg-primary text-white rounded-lg p-4;
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+</style>
+```
+
+<Note>
+  Custom styles defined in the `text/tailwindcss` style tag support Tailwind's `@apply` directive.
+</Note>
+
+## Performance Optimization
+
+### For Production
+
+To optimize for production, consider:
+
+1. **Switch to a build process**: Use the Tailwind CLI or PostCSS
+2. **Self-host fonts**: Download and serve fonts locally
+3. **Minimize HTTP requests**: Bundle dependencies
+4. **Enable caching**: Configure proper cache headers
+
+### Build Process Setup
+
+Example `tailwind.config.js` for a build process:
+
+```javascript
+module.exports = {
+  content: ["./*.html", "./src/**/*.{js,jsx}"],
+  darkMode: "class",
+  theme: {
+    extend: {
+      // Your custom configuration
+    },
+  },
+  plugins: [
+    require('@tailwindcss/forms'),
+    require('@tailwindcss/typography'),
+    require('@tailwindcss/container-queries'),
+  ],
+}
+```
+
+## Environment-Specific Configuration
+
+To support different configurations for development and production:
+
+```javascript
+const isDev = window.location.hostname === 'localhost';
+
+if (!isDev) {
+  // Production-only code
+  gtag('config', 'G-YOUR-PRODUCTION-ID');
+} else {
+  console.log('Development mode - Analytics disabled');
+}
+```
+
+## Configuration Checklist
+
+<Steps>
+  <Step title="Replace Google Analytics ID">
+    Update `G-B30BBB8XHP` with your own Measurement ID
+  </Step>
+  <Step title="Customize Colors">
+    Modify the `colors` object in `tailwind.config` to match your brand
+  </Step>
+  <Step title="Select Fonts">
+    Choose fonts from Google Fonts and update the CDN link and config
+  </Step>
+  <Step title="Set Language">
+    Update the `lang` attribute and currency formatting
+  </Step>
+  <Step title="Add SEO Meta Tags">
+    Include description, OG tags, and Twitter cards
+  </Step>
+</Steps>
+
+## Related Resources
+
+<CardGroup cols={2}>
+  <Card title="Styling Guide" icon="palette" href="/customization/styling">
+    Learn how to customize visual appearance
+  </Card>
+  <Card title="Property Data" icon="database" href="/customization/property-data">
+    Understand the property JSON structure
+  </Card>
+</CardGroup>

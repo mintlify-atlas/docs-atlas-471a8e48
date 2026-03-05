@@ -1,0 +1,200 @@
+---
+title: 'Image Schema'
+description: 'Property image object structure and rendering behavior'
+---
+
+## Overview
+
+Property images are stored in the `images` array within the property object. Each image object contains metadata about the image file, display order, and optional descriptive information.
+
+## Image Object Structure
+
+<ResponseField name="url" type="string" required>
+  Image filename or URL
+  
+  The application prepends `images/` to relative paths unless the URL starts with `http`.
+  
+  Example: `"venta-594a5fafcf-1.webp"`
+</ResponseField>
+
+<ResponseField name="order" type="number" required>
+  Display order of the image (1-based)
+  
+  Images are sorted by this field in ascending order before rendering.
+  
+  Example: `1`, `2`, `3`
+</ResponseField>
+
+<ResponseField name="type_img" type="number" required>
+  Image type identifier
+  
+  Used to categorize images (e.g., interior, exterior, amenities).
+  
+  Example: `1`
+</ResponseField>
+
+<ResponseField name="title" type="string">
+  Optional image title
+  
+  Typically `null` in the current implementation.
+  
+  Example: `null` or `"Living Room View"`
+</ResponseField>
+
+<ResponseField name="comment" type="string">
+  Optional image comment or description
+  
+  Typically `null` in the current implementation.
+  
+  Example: `null` or `"View from balcony"`
+</ResponseField>
+
+## Example Image Array
+
+```json
+"images": [
+  {
+    "url": "venta-594a5fafcf-1.webp",
+    "order": 1,
+    "type_img": 1,
+    "title": null,
+    "comment": null
+  },
+  {
+    "url": "venta-cca6e41506-2.webp",
+    "order": 2,
+    "type_img": 1,
+    "title": null,
+    "comment": null
+  },
+  {
+    "url": "venta-130542346a-3.webp",
+    "order": 3,
+    "type_img": 1,
+    "title": null,
+    "comment": null
+  }
+]
+```
+
+## Image Processing & Rendering
+
+### Normalization
+
+Images are processed in the `normalizeProperty()` function (`app.js:574-579`):
+
+```javascript
+const images = Array.isArray(property?.images)
+  ? property.images
+      .slice()
+      .sort((a, b) => (a.order || 0) - (b.order || 0))
+      .map((img) => img.url || img)
+  : [];
+```
+
+**Key behaviors:**
+- **Array validation**: Ensures `images` is an array
+- **Sorting**: Images are sorted by `order` field (ascending)
+- **URL extraction**: Maps objects to their `url` property
+- **Fallback**: Returns empty array if images are invalid
+
+### URL Resolution
+
+Image URLs are resolved in `renderGallery()` (`app.js:247-249`):
+
+```javascript
+const resolvedImages = images.length
+  ? images.map((img) => (img.startsWith("http") ? img : `images/${img}`))
+  : ["https://via.placeholder.com/1200x750?text=Sin+imagen"];
+```
+
+**Resolution rules:**
+- **Absolute URLs**: URLs starting with `http` are used as-is
+- **Relative URLs**: Prepended with `images/` directory
+- **Missing images**: Placeholder image is shown when array is empty
+
+### Gallery Display
+
+Images are rendered in three locations:
+
+1. **Main Gallery** (`app.js:237-392`)
+   - Large preview image
+   - Thumbnail strip with pagination (4 on mobile, 8 on desktop)
+   - Navigation arrows for main image
+   - Click to open lightbox
+
+2. **Lightbox** (`app.js:54-212`)
+   - Full-screen image viewer
+   - Thumbnail navigation (8 per page)
+   - Keyboard navigation (Arrow keys, Escape)
+   - Image counter (e.g., "3 / 15")
+
+3. **360° Tour Button**
+   - Displayed on first image only when `url_360` exists
+   - Visibility controlled by `index === 0` check
+
+### Sorting Behavior
+
+The `order` field determines display sequence:
+
+```javascript
+.sort((a, b) => (a.order || 0) - (b.order || 0))
+```
+
+- Images without an `order` field default to `0`
+- Ascending numeric sort
+- Maintains original order for equal values
+
+## Image Count Display
+
+The photo count is displayed in the gallery header (`app.js:256-259`):
+
+```javascript
+const photoCount = $("#photo-count");
+if (photoCount) {
+  photoCount.textContent = resolvedImages.length;
+}
+```
+
+## Responsive Behavior
+
+Thumbnail pagination adjusts based on screen size:
+
+```javascript
+const getThumbsPerPage = () => {
+  return window.innerWidth < 768 ? 4 : 8;
+};
+```
+
+- **Mobile (less than 768px)**: 4 thumbnails per page
+- **Desktop (768px and above)**: 8 thumbnails per page
+- Window resize triggers thumbnail re-render
+
+## Common Patterns
+
+### Checking for Images
+
+```javascript
+if (!images || !images.length) {
+  // Show placeholder
+  return ["https://via.placeholder.com/1200x750?text=Sin+imagen"];
+}
+```
+
+### Opening Lightbox at Specific Image
+
+```javascript
+openLightbox(imageIndex); // 0-based index
+```
+
+### Double-Click to Zoom
+
+```javascript
+thumb.addEventListener("dblclick", () => openLightbox(i));
+```
+
+## Related Components
+
+- [Property Schema](/api/property-schema) - Parent property object
+- Gallery component - `renderGallery()` in `app.js:237`
+- Lightbox component - `initLightbox()` in `app.js:183`

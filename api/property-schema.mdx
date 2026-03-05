@@ -1,0 +1,382 @@
+---
+title: 'Property Schema'
+description: 'Complete property object structure and field definitions'
+---
+
+## Overview
+
+The property object is the core data structure containing all information about a real estate listing. It is accessed via `data.property` in the JSON response.
+
+## Top-Level Structure
+
+Property data is returned in a nested structure:
+
+<ResponseField name="data" type="object" required>
+  Top-level wrapper object
+  
+  <Expandable title="properties">
+    <ResponseField name="property" type="object" required>
+      Contains all property listing information
+    </ResponseField>
+    
+    <ResponseField name="icon_details" type="object">
+      Structured data for UI icon displays (building, distribution, other details)
+    </ResponseField>
+    
+    <ResponseField name="sitios_interes" type="object">
+      Points of interest near the property (shopping centers, supermarkets, parks)
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="success" type="boolean" required>
+  Indicates if the request was successful
+</ResponseField>
+
+## Property Object Fields
+
+The `data.property` object contains the following fields:
+
+### Identification
+
+<ResponseField name="property_uuid" type="string" required>
+  Unique identifier for the property
+  
+  Example: `"bbb8185d-2ee3-48a4-ba7f-8fecaba6e549"`
+</ResponseField>
+
+<ResponseField name="property_id" type="string" required>
+  Numeric property identifier
+  
+  Example: `"5157395"`
+</ResponseField>
+
+<ResponseField name="nid" type="number" required>
+  Node ID from the source system
+  
+  Example: `49695472717`
+</ResponseField>
+
+### Basic Information
+
+<ResponseField name="titulo" type="string" required>
+  Property listing title
+  
+  Example: `"Apartamento en Venta en Las Cabañas, Bello"`
+</ResponseField>
+
+<ResponseField name="descripcion" type="string" required>
+  Detailed property description including features, location, and nearby amenities
+  
+  Example: `"Apartamento en venta de 79m2, con vista exterior..."`
+</ResponseField>
+
+### Media
+
+<ResponseField name="images" type="array" required>
+  Array of image objects for the property. See [Image Schema](/api/image-schema) for details.
+  
+  Images are sorted by the `order` field before display.
+</ResponseField>
+
+<ResponseField name="url_360" type="string">
+  URL to a 360-degree virtual tour of the property
+  
+  Example: `"https://apartamento-dubai.vercel.app/?m=bE7cSwnyKad"`
+</ResponseField>
+
+### Services & Features
+
+<ResponseField name="servicios" type="array" required>
+  Array of utility service objects with costs. See [Services Schema](/api/services-schema) for details.
+</ResponseField>
+
+<ResponseField name="caracteristicas_propiedad" type="array" required>
+  Array of property feature strings
+  
+  Example: `["Interior", "Balcón", "Conjunto Cerrado", "Instalación de gas"]`
+</ResponseField>
+
+### Property Details
+
+<ResponseField name="detalles_propiedad" type="object" required>
+  Nested object containing detailed property information
+  
+  <Expandable title="fields">
+    <ResponseField name="area" type="number" required>
+      Property area in square meters (m²)
+      
+      Example: `79.0`
+    </ResponseField>
+    
+    <ResponseField name="tipo_inmueble" type="string" required>
+      Property type
+      
+      Example: `"Apartamento"`, `"Casa"`, `"Local Comercial"`
+    </ResponseField>
+    
+    <ResponseField name="estrato" type="string" required>
+      Socioeconomic stratum (1-6 in Colombia)
+      
+      Example: `"3"`
+    </ResponseField>
+    
+    <ResponseField name="conjunto" type="string" required>
+      Building or complex name
+      
+      Example: `"Dubai"`
+    </ResponseField>
+    
+    <ResponseField name="conjunto_edificio" type="string">
+      Alternative field for building/complex name
+    </ResponseField>
+    
+    <ResponseField name="direccion" type="string" required>
+      Street address
+      
+      Example: `"CARRERA 58AA 31-166"`
+    </ResponseField>
+    
+    <ResponseField name="barriocomun" type="string" required>
+      Neighborhood name
+      
+      Example: `"Las Cabañas"`
+    </ResponseField>
+    
+    <ResponseField name="ciudad" type="string" required>
+      City name
+      
+      Example: `"Bello"`
+    </ResponseField>
+    
+    <ResponseField name="zona_metropolitana" type="string">
+      Metropolitan area
+      
+      Example: `"Valle de Aburrá"`
+    </ResponseField>
+    
+    <ResponseField name="zona_mediana" type="string">
+      Mid-level zone classification
+      
+      Example: `"LA CABAÑA"`
+    </ResponseField>
+    
+    <ResponseField name="precio_venta" type="number" required>
+      Sale price in Colombian pesos (COP)
+      
+      Example: `328000000.0`
+    </ResponseField>
+    
+    <ResponseField name="precio_anterior" type="number">
+      Previous price if the property was discounted
+      
+      Example: `null` (no previous price)
+    </ResponseField>
+    
+    <ResponseField name="discount_rate" type="number">
+      Discount percentage if applicable
+    </ResponseField>
+    
+    <ResponseField name="num_habitaciones" type="number" required>
+      Number of bedrooms
+      
+      Example: `3`
+    </ResponseField>
+    
+    <ResponseField name="baños" type="number" required>
+      Number of bathrooms
+      
+      Example: `2`
+    </ResponseField>
+    
+    <ResponseField name="garajes" type="number" required>
+      Number of parking spaces
+      
+      Example: `0`
+    </ResponseField>
+    
+    <ResponseField name="num_piso" type="number">
+      Floor number
+      
+      Example: `5`
+    </ResponseField>
+    
+    <ResponseField name="flat" type="number">
+      Alternative field for floor number
+      
+      Example: `5`
+    </ResponseField>
+    
+    <ResponseField name="num_ascensores" type="number">
+      Number of elevators in the building
+      
+      Example: `0`
+    </ResponseField>
+    
+    <ResponseField name="anos_antiguedad" type="number">
+      Property age in years
+      
+      Example: `10`
+    </ResponseField>
+    
+    <ResponseField name="remodelation" type="number">
+      Remodeling status (0 = not remodeled, 1 = remodeled)
+      
+      Example: `0`
+    </ResponseField>
+    
+    <ResponseField name="last_admin_price" type="number">
+      Monthly administration/HOA fee in COP
+      
+      Example: `0`
+    </ResponseField>
+    
+    <ResponseField name="latitud" type="number" required>
+      Latitude coordinate
+      
+      Example: `6.319948999999999`
+    </ResponseField>
+    
+    <ResponseField name="longitud" type="number" required>
+      Longitude coordinate
+      
+      Example: `-75.565495`
+    </ResponseField>
+    
+    <ResponseField name="telefono" type="string" required>
+      Contact phone number
+      
+      Example: `"3015637932"`
+    </ResponseField>
+    
+    <ResponseField name="contacto_zona" type="string">
+      Alternative zone contact number
+      
+      Example: `"+57 3025673648"`
+    </ResponseField>
+    
+    <ResponseField name="correo" type="string" required>
+      Contact email address
+      
+      Example: `"tati7214@gmail.com"`
+    </ResponseField>
+    
+    <ResponseField name="meta_title" type="string">
+      SEO meta title
+    </ResponseField>
+    
+    <ResponseField name="inventory_type_id" type="number">
+      Internal inventory type identifier
+      
+      Example: `2`
+    </ResponseField>
+    
+    <ResponseField name="property_moment_id" type="number">
+      Property lifecycle status identifier
+      
+      Example: `2`
+    </ResponseField>
+    
+    <ResponseField name="publicado" type="number">
+      Publication status (2 = published)
+      
+      Example: `2`
+    </ResponseField>
+    
+    <ResponseField name="is_private" type="number">
+      Private listing flag (0 = public, 1 = private)
+      
+      Example: `1`
+    </ResponseField>
+    
+    <ResponseField name="date_publication" type="string">
+      Publication date and time
+      
+      Example: `"2025-12-30 12:08:20"`
+    </ResponseField>
+    
+    <ResponseField name="date_publication_full" type="string">
+      Full publication timestamp
+      
+      Example: `"2025-12-30 12:08:20"`
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Data Normalization
+
+The `normalizeProperty()` function in `app.js` transforms the raw property data into a flattened structure for easier rendering:
+
+```javascript
+const normalizeProperty = (raw) => {
+  const property = raw?.property || raw?.data?.property || raw;
+  const details = property?.detalles_propiedad || {};
+  
+  return {
+    titulo: property?.titulo,
+    descripcion: property?.descripcion,
+    tipo_inmueble: details?.tipo_inmueble || property?.tipo_inmueble,
+    estrato: details?.estrato || property?.estrato,
+    precio: details?.precio_venta ?? property?.precio,
+    area_privada: details?.area ?? property?.area_privada,
+    habitaciones: details?.num_habitaciones ?? property?.habitaciones,
+    banos: details?.baños ?? details?.banos ?? property?.banos,
+    // ... additional fields
+  };
+};
+```
+
+### Key Normalization Rules
+
+- **Field Merging**: Top-level and `detalles_propiedad` fields are merged, with `detalles_propiedad` taking precedence
+- **Fallback Values**: Multiple field names are checked (e.g., `conjunto`, `conjunto_edificio`)
+- **Image Sorting**: Images are sorted by the `order` field ascending
+- **Null Coalescing**: Uses `??` operator to handle null/undefined values
+
+## Example Response
+
+```json
+{
+  "data": {
+    "property": {
+      "property_uuid": "bbb8185d-2ee3-48a4-ba7f-8fecaba6e549",
+      "property_id": "5157395",
+      "nid": 49695472717,
+      "titulo": "Apartamento en Venta en Las Cabañas, Bello",
+      "descripcion": "Apartamento en venta de 79m2, con vista exterior...",
+      "url_360": "https://apartamento-dubai.vercel.app/?m=bE7cSwnyKad",
+      "images": [...],
+      "servicios": [...],
+      "caracteristicas_propiedad": ["Interior", "Balcón"],
+      "detalles_propiedad": {
+        "area": 79.0,
+        "tipo_inmueble": "Apartamento",
+        "precio_venta": 328000000.0,
+        "num_habitaciones": 3,
+        "baños": 2,
+        "ciudad": "Bello"
+      }
+    }
+  },
+  "success": true
+}
+```
+
+## Usage in Application
+
+The property data is loaded and rendered in `app.js:665-687`:
+
+```javascript
+const loadData = async () => {
+  initLightbox();
+  
+  if (window.PROPERTY_DATA) {
+    populatePage(window.PROPERTY_DATA);
+    return;
+  }
+  
+  const response = await fetch('./property-5157395.json');
+  const data = await response.json();
+  populatePage(data);
+};
+```
