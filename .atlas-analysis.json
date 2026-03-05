@@ -1,0 +1,101 @@
+{
+  "projectType": "frontend",
+  "projectName": "Ficha Dubai",
+  "projectDescription": "A modern real estate property listing website for displaying apartment details with interactive galleries and 360° tours.",
+  "theme": "palm",
+  "primaryColor": "#2563eb",
+  "lightColor": "#00f5d4",
+  "darkColor": "#0a1128",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/gallery",
+              "components/property-display",
+              "components/contact-section",
+              "components/map-integration"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/image-gallery",
+              "features/lightbox",
+              "features/360-tours",
+              "features/dark-mode",
+              "features/responsive-design"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/styling",
+              "customization/configuration",
+              "customization/property-data"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "JavaScript Functions",
+            "pages": [
+              "api/gallery-functions",
+              "api/lightbox-functions",
+              "api/rendering-functions",
+              "api/utility-functions"
+            ]
+          },
+          {
+            "group": "Data Structure",
+            "pages": [
+              "api/property-schema",
+              "api/image-schema",
+              "api/services-schema"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive image gallery with thumbnail pagination",
+    "Full-screen lightbox with keyboard navigation",
+    "360° virtual tour integration",
+    "Property details display with pricing and amenities",
+    "Contact integration (phone, email, WhatsApp)",
+    "OpenStreetMap location preview",
+    "Dark mode support",
+    "Responsive mobile-first design",
+    "Currency and number formatting for Colombian pesos",
+    "Dynamic property data loading from JSON"
+  ],
+  "publicApiSurface": [
+    "renderGallery(images)",
+    "openLightbox(index)",
+    "closeLightbox()",
+    "renderDetails(property)",
+    "renderFeatures(features)",
+    "renderServices(services)",
+    "renderContact(property)",
+    "renderMap(property)",
+    "normalizeProperty(raw)",
+    "populatePage(data)",
+    "formatCurrency(value)",
+    "formatNumber(value)"
+  ]
+}
